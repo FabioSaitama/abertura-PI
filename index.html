@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMO DE ABERTURA DE PROJETO INTEGRADOR - SENAC SOROCABA</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f0f8ff;
+            --accent-color: #004d99;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .preview-container {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            display: none;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: var(--secondary-color);
+            border-radius: 6px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: var(--accent-color);
+        }
+        
+        button.secondary {
+            background-color: #6c757d;
+        }
+        
+        button.secondary:hover {
+            background-color: #545b62;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        
+        .tab.active {
+            background-color: white;
+            border-bottom: 1px solid white;
+            margin-bottom: -1px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-container, .preview-container {
+                padding: 15px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+        
+        .pdf-preview {
+            width: 100%;
+            min-height: 500px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="form">Formulário</div>
+            <div class="tab" data-tab="preview">Visualizar PDF</div>
+        </div>
+        
+        <div class="form-container tab-content active" id="form-tab">
+            <header>
+                <h1>TERMO DE ABERTURA DE PROJETO INTEGRADOR</h1>
+                <h2>SENAC SOROCABA - TÉCNICO EM ADMINISTRAÇÃO</h2>
+            </header>
+            
+            <form id="project-form">
+                <!-- Seção 1: Identificação do Projeto -->
+                <div class="form-section">
+                    <h2>1. Identificação do Projeto</h2>
+                    
+                    <div class="form-group">
+                        <label for="project-name" class="required">Qual é o nome do projeto?</label>
+                        <input type="text" id="project-name" name="project-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-responsibles" class="required">Quem são os responsáveis pelo projeto (nomes e funções)?</label>
+                        <textarea id="project-responsibles" name="project-responsibles" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course-class" class="required">Qual é o curso e turma envolvida?</label>
+                        <input type="text" id="course-class" name="course-class" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="start-date" class="required">Qual é a data de início do projeto?</label>
+                        <input type="date" id="start-date" name="start-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="end-date" class="required">Qual é a previsão de término do projeto?</label>
+                        <input type="date" id="end-date" name="end-date" required>
+                    </div>
+                </div>
+                
+                <!-- Seção 2: Contexto e Justificativa -->
+                <div class="form-section">
+                    <h2>2. Contexto e Justificativa</h2>
+                    
+                    <div class="form-group">
+                        <label for="problem" class="required">Qual é o problema, oportunidade ou necessidade que o projeto pretende atender?</label>
+                        <textarea id="problem" name="problem" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="importance" class="required">Por que este projeto é importante para a organização ou comunidade envolvida?</label>
+                        <textarea id="importance" name="importance" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="benefits" class="required">Quais benefícios esperados com a execução do projeto?</label>
+                        <textarea id="benefits" name="benefits" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 3: Objetivos do Projeto -->
+                <div class="form-section">
+                    <h2>3. Objetivos do Projeto</h2>
+                    
+                    <div class="form-group">
+                        <label for="general-objective" class="required">Qual é o objetivo geral do projeto?</label>
+                        <textarea id="general-objective" name="general-objective" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specific-objectives" class="required">Quais são os objetivos específicos que precisam ser alcançados?</label>
+                        <textarea id="specific-objectives" name="specific-objectives" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 4: Escopo do Projeto -->
+                <div class="form-section">
+                    <h2>4. Escopo do Projeto</h2>
+                    
+                    <div class="form-group">
+                        <label for="activities" class="required">Quais atividades e entregas estão incluídas no projeto?</label>
+                        <textarea id="activities" name="activities" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exclusions" class="required">Existe algo que não será contemplado no projeto (exclusões)?</label>
+                        <textarea id="exclusions" name="exclusions" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="application-area" class="required">Qual é a área ou setor de aplicação do projeto?</label>
+                        <textarea id="application-area" name="application-area" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 5: Recursos e Limitações -->
+                <div class="form-section">
+                    <h2>5. Recursos e Limitações</h2>
+                    
+                    <div class="form-group">
+                        <label for="resources" class="required">Quais recursos materiais e financeiros serão necessários?</label>
+                        <textarea id="resources" name="resources" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills" class="required">Quais competências ou habilidades são necessárias da equipe?</label>
+                        <textarea id="skills" name="skills" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="limitations" class="required">Existem restrições ou limitações para a execução do projeto (tempo, orçamento, tecnologia)?</label>
+                        <textarea id="limitations" name="limitations" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 6: Stakeholders e Comunicação -->
+                <div class="form-section">
+                    <h2>6. Stakeholders e Comunicação</h2>
+                    
+                    <div class="form-group">
+                        <label for="stakeholders" class="required">Quem são os principais interessados (stakeholders) no projeto?</label>
+                        <textarea id="stakeholders" name="stakeholders" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="communication" class="required">Como será feita a comunicação entre a equipe e os stakeholders?</label>
+                        <textarea id="communication" name="communication" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 7: Riscos e Desafios -->
+                <div class="form-section">
+                    <h2>7. Riscos e Desafios</h2>
+                    
+                    <div class="form-group">
+                        <label for="risks" class="required">Quais são os principais riscos ou desafios que podem impactar o projeto?</label>
+                        <textarea id="risks" name="risks" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mitigation" class="required">Como esses riscos podem ser mitigados ou gerenciados?</label>
+                        <textarea id="mitigation" name="mitigation" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 8: Indicadores de Sucesso -->
+                <div class="form-section">
+                    <h2>8. Indicadores de Sucesso</h2>
+                    
+                    <div class="form-group">
+                        <label for="success-evaluation" class="required">Como será avaliado o sucesso do projeto?</label>
+                        <textarea id="success-evaluation" name="success-evaluation" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="indicators" class="required">Quais resultados ou indicadores serão medidos (financeiros, qualitativos, operacionais)?</label>
+                        <textarea id="indicators" name="indicators" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 9: Plano de Ação e Responsabilidades Individuais -->
+                <div class="form-section">
+                    <h2>9. Plano de Ação e Responsabilidades Individuais</h2>
+                    
+                    <div class="table-container">
+                        <table id="action-plan">
+                            <thead>
+                                <tr>
+                                    <th>What (O quê?)</th>
+                                    <th>Why (Por quê?)</th>
+                                    <th>Where (Onde?)</th>
+                                    <th>When (Quando?)</th>
+                                    <th>Who (Quem?)</th>
+                                    <th>How (Como?)</th>
+                                    <th>How much (Quanto?)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><textarea name="action-what" rows="3"></textarea></td>
+                                    <td><textarea name="action-why" rows="3"></textarea></td>
+                                    <td><textarea name="action-where" rows="3"></textarea></td>
+                                    <td><textarea name="action-when" rows="3"></textarea></td>
+                                    <td><textarea name="action-who" rows="3"></textarea></td>
+                                    <td><textarea name="action-how" rows="3"></textarea></td>
+                                    <td><textarea name="action-how-much" rows="3"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="button" id="add-row">+ Adicionar Linha</button>
+                </div>
+                
+                <div class="btn-container">
+                    <button type="button" id="generate-pdf">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        Gerar PDF
+                    </button>
+                    <button type="reset" class="secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 3.293l6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6zm5-.793V6l-2-2V2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5z"/>
+                            <path d="M7.293 1.5a1 1 0 0 1 1.414 0l6.647 6.646a.5.5 0 0 1-.708.708L8 2.207 1.354 8.854a.5.5 0 1 1-.708-.708L7.293 1.5z"/>
+                        </svg>
+                        Limpar Formulário
+                    </button>
+                </div>
+            </form>
+            
+            <div class="signature">
+                <p>elaborado por Prof. Me. Fábio Fernandes</p>
+            </div>
+        </div>
+        
+        <div class="preview-container tab-content" id="preview-tab">
+            <header>
+                <h1>TERMO DE ABERTURA DE PROJETO INTEGRADOR</h1>
+                <h2>SENAC SOROCABA - TÉCNICO EM ADMINISTRAÇÃO</h2>
+            </header>
+            
+            <div id="pdf-preview" class="pdf-preview">
+                <!-- O conteúdo do PDF será gerado aqui -->
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" id="download-pdf">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                    </svg>
+                    Baixar PDF
+                </button>
+                <button type="button" id="back-to-form" class="secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+                    </svg>
+                    Voltar ao Formulário
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adicionar linha à tabela de plano de ação
+        document.getElementById('add-row').addEventListener('click', function() {
+            const table = document.getElementById('action-plan').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            for (let i = 0; i < 7; i++) {
+                const cell = newRow.insertCell();
+                const textarea = document.createElement('textarea');
+                textarea.rows = 3;
+                textarea.name = 'action-' + ['what', 'why', 'where', 'when', 'who', 'how', 'how-much'][i];
+                cell.appendChild(textarea);
+            }
+        });
+        
+        // Sistema de abas
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remover classe active de todas as abas
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Adicionar classe active à aba clicada
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Gerar visualização do PDF
+        document.getElementById('generate-pdf').addEventListener('click', function() {
+            // Validar formulário
+            const form = document.getElementById('project-form');
+            if (!form.checkValidity()) {
+                alert('Por favor, preencha todos os campos obrigatórios antes de gerar o PDF.');
+                form.reportValidity();
+                return;
+            }
+            
+            // Gerar conteúdo para visualização
+            generatePDFPreview();
+            
+            // Mudar para a aba de visualização
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('.tab[data-tab="preview"]').classList.add('active');
+            document.getElementById('preview-tab').classList.add('active');
+        });
+        
+        // Voltar ao formulário
+        document.getElementById('back-to-form').addEventListener('click', function() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector('.tab[data-tab="form"]').classList.add('active');
+            document.getElementById('form-tab').classList.add('active');
+        });
+        
+        // Baixar PDF
+        document.getElementById('download-pdf').addEventListener('click', function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            
+            // Capturar o conteúdo da visualização
+            const element = document.getElementById('pdf-preview');
+            
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                logging: false
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                const imgWidth = 210; // A4 width in mm
+                const pageHeight = 295; // A4 height in mm
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                doc.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    doc.addPage();
+                    doc.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                doc.save('termo_abertura_projeto.pdf');
+            });
+        });
+        
+        // Função para gerar a visualização do PDF
+        function generatePDFPreview() {
+            const preview = document.getElementById('pdf-preview');
+            const formData = new FormData(document.getElementById('project-form'));
+            
+            let htmlContent = `
+                <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <h1 style="text-align: center; color: #0066cc; margin-bottom: 10px;">TERMO DE ABERTURA DE PROJETO INTEGRADOR</h1>
+                    <h2 style="text-align: center; color: #0066cc; margin-bottom: 30px;">SENAC SOROCABA - TÉCNICO EM ADMINISTRAÇÃO</h2>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">1. Identificação do Projeto</h3>
+                    <p><strong>Nome do projeto:</strong> ${formData.get('project-name') || 'Não informado'}</p>
+                    <p><strong>Responsáveis:</strong> ${formData.get('project-responsibles') || 'Não informado'}</p>
+                    <p><strong>Curso e turma:</strong> ${formData.get('course-class') || 'Não informado'}</p>
+                    <p><strong>Data de início:</strong> ${formData.get('start-date') || 'Não informado'}</p>
+                    <p><strong>Previsão de término:</strong> ${formData.get('end-date') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">2. Contexto e Justificativa</h3>
+                    <p><strong>Problema/oportunidade:</strong> ${formData.get('problem') || 'Não informado'}</p>
+                    <p><strong>Importância:</strong> ${formData.get('importance') || 'Não informado'}</p>
+                    <p><strong>Benefícios esperados:</strong> ${formData.get('benefits') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">3. Objetivos do Projeto</h3>
+                    <p><strong>Objetivo geral:</strong> ${formData.get('general-objective') || 'Não informado'}</p>
+                    <p><strong>Objetivos específicos:</strong> ${formData.get('specific-objectives') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">4. Escopo do Projeto</h3>
+                    <p><strong>Atividades e entregas:</strong> ${formData.get('activities') || 'Não informado'}</p>
+                    <p><strong>Exclusões:</strong> ${formData.get('exclusions') || 'Não informado'}</p>
+                    <p><strong>Área de aplicação:</strong> ${formData.get('application-area') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">5. Recursos e Limitações</h3>
+                    <p><strong>Recursos necessários:</strong> ${formData.get('resources') || 'Não informado'}</p>
+                    <p><strong>Competências da equipe:</strong> ${formData.get('skills') || 'Não informado'}</p>
+                    <p><strong>Restrições/limitações:</strong> ${formData.get('limitations') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">6. Stakeholders e Comunicação</h3>
+                    <p><strong>Stakeholders:</strong> ${formData.get('stakeholders') || 'Não informado'}</p>
+                    <p><strong>Comunicação:</strong> ${formData.get('communication') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">7. Riscos e Desafios</h3>
+                    <p><strong>Riscos/desafios:</strong> ${formData.get('risks') || 'Não informado'}</p>
+                    <p><strong>Mitigação:</strong> ${formData.get('mitigation') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">8. Indicadores de Sucesso</h3>
+                    <p><strong>Avaliação do sucesso:</strong> ${formData.get('success-evaluation') || 'Não informado'}</p>
+                    <p><strong>Indicadores:</strong> ${formData.get('indicators') || 'Não informado'}</p>
+                    
+                    <h3 style="color: #0066cc; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px;">9. Plano de Ação e Responsabilidades Individuais</h3>
+            `;
+            
+            // Adicionar tabela de plano de ação
+            const actionPlanTable = document.getElementById('action-plan');
+            if (actionPlanTable) {
+                htmlContent += `
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                        <thead>
+                            <tr style="background-color: #0066cc; color: white;">
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">What (O quê?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Why (Por quê?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Where (Onde?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">When (Quando?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Who (Quem?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">How (Como?)</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">How much (Quanto?)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                const rows = actionPlanTable.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+                for (let i = 0; i < rows.length; i++) {
+                    const cells = rows[i].getElementsByTagName('td');
+                    htmlContent += '<tr>';
+                    for (let j = 0; j < cells.length; j++) {
+                        const textarea = cells[j].getElementsByTagName('textarea')[0];
+                        htmlContent += `<td style="border: 1px solid #ddd; padding: 8px;">${textarea.value || ''}</td>`;
+                    }
+                    htmlContent += '</tr>';
+                }
+                
+                htmlContent += `
+                        </tbody>
+                    </table>
+                `;
+            }
+            
+            htmlContent += `
+                    <div style="margin-top: 40px; text-align: right; font-style: italic; color: #666;">
+                        <p>elaborado por Prof. Me. Fábio Fernandes</p>
+                    </div>
+                </div>
+            `;
+            
+            preview.innerHTML = htmlContent;
+        }
+    </script>
+</body>
+</html>
